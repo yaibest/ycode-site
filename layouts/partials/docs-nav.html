@@ -1,0 +1,10 @@
+{{- /* the docs' groups and pages, in weight order; returns them flat (for previous / next) when called with "flat" */ -}}
+{{- $root := site.GetPage "/docs" -}}
+<nav class="dnav" aria-label="{{ T "docs" }}">
+  <div class="dsearch" id="search" data-placeholder="{{ T "docs_search" }}"></div>
+  {{- range $root.Sections.ByWeight }}
+  <div class="dgroup"><div class="cap">{{ .Title }}</div>
+    {{- range .Pages.ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+  </div>
+  {{- end }}
+</nav>

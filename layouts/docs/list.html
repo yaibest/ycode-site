@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="docs wrap">
+  {{ partial "docs-nav.html" . }}
+  <article class="prose" data-pagefind-body>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ with .Description }}{{ . }}{{ else }}{{ T "docs_intro" }}{{ end }}</p>
+    {{ .Content }}
+    {{ $groups := cond (eq .RelPermalink (site.GetPage "/docs").RelPermalink) .Sections.ByWeight (slice .) }}
+    {{ range $groups }}
+    <h2>{{ .Title }}</h2>
+    <div class="dcards">{{ range .Pages.ByWeight }}<a class="dcard" href="{{ .RelPermalink }}"><b>{{ .LinkTitle }}</b><span>{{ .Description }}</span></a>{{ end }}</div>
+    {{ end }}
+  </article>
+  <aside class="toc"></aside>
+</div>
+{{ end }}
+{{ define "scripts" }}{{ partial "search.html" . }}{{ end }}

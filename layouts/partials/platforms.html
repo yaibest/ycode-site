@@ -1,0 +1,22 @@
+{{- /* the three platforms' cards: the newest release's files (data/releases.json, scripts/fetch-releases.py), else how to build */ -}}
+{{- $r := hugo.Data.releases -}}
+{{- $assets := slice -}}{{- with $r -}}{{- with .assets -}}{{- $assets = . -}}{{- end -}}{{- end -}}
+{{- $plats := slice
+  (dict "os" "mac" "name" "macOS" "st" "stable" "p" "plat_mac" "pat" (slice (dict "re" "\\.dmg$" "label" ".dmg" "note" "")))
+  (dict "os" "win" "name" "Windows" "st" "preview" "p" "plat_win" "pat" (slice (dict "re" "setup\\.exe$" "label" "setup.exe" "note" "installer") (dict "re" "windows.*\\.zip$" "label" ".zip" "note" "portable")))
+  (dict "os" "linux" "name" "Linux" "st" "preview" "p" "plat_linux" "pat" (slice (dict "re" "\\.deb$" "label" ".deb" "note" "") (dict "re" "\\.rpm$" "label" ".rpm" "note" "") (dict "re" "linux.*\\.tar\\.gz$" "label" ".tar.gz" "note" ""))) -}}
+<div class="plats">
+  {{- range $plats }}
+  <div class="plat" data-os="{{ .os }}"><div class="h"><h4>{{ .name }}</h4><span class="stt {{ .st }} cap">{{ T .st }}</span></div><p>{{ T .p }}</p>
+    <ul>
+      {{- $any := false -}}
+      {{- range .pat -}}{{- $p := . -}}
+        {{- range $assets -}}{{- if findRE $p.re .name -}}{{- $any = true -}}
+          <li><a href="{{ .url }}">{{ .name }} <small>{{ div .size 1048576 | lang.FormatNumber 1 }} MB</small></a></li>
+        {{- end -}}{{- end -}}
+      {{- end -}}
+      {{- if not $any }}<li><a href="{{ site.Params.repo }}#build">{{ T "req_src_h" }} <small>README</small></a></li>{{ end -}}
+    </ul>
+  </div>
+  {{- end }}
+</div>

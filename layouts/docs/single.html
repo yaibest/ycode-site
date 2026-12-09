@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ $flat := slice }}{{ range (site.GetPage "/docs").Sections.ByWeight }}{{ range .Pages.ByWeight }}{{ $flat = $flat | append . }}{{ end }}{{ end }}
+{{ $at := -1 }}{{ range $i, $p := $flat }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $at = $i }}{{ end }}{{ end }}
+<div class="docs wrap">
+  {{ partial "docs-nav.html" . }}
+  <article class="prose" data-pagefind-body>
+    <div class="cap crumbs">{{ T "docs" }} · {{ .Parent.Title }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    {{ .Content }}
+    <div class="pn">
+      {{ if gt $at 0 }}{{ with index $flat (sub $at 1) }}<a class="prev" href="{{ .RelPermalink }}"><span class="cap">{{ T "docs_prev" }}</span>{{ .LinkTitle }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+      {{ if and (ge $at 0) (lt (add $at 1) (len $flat)) }}{{ with index $flat (add $at 1) }}<a class="next" href="{{ .RelPermalink }}"><span class="cap">{{ T "docs_next" }}</span>{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </div>
+  </article>
+  <aside class="toc">{{ if .TableOfContents }}<div class="cap">{{ T "docs_on_page" }}</div>{{ .TableOfContents }}{{ end }}</aside>
+</div>
+{{ end }}
+{{ define "scripts" }}{{ partial "search.html" . }}{{ end }}

@@ -1,0 +1,5 @@
+{{- /* Pagefind's interface (the index is made after the build: npx pagefind --site public); not there while previewing */ -}}
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | absURL }}">
+<script src="{{ "pagefind/pagefind-ui.js" | absURL }}" defer></script>
+<script>addEventListener("DOMContentLoaded",function(){var el=document.getElementById("search");if(!el||!window.PagefindUI)return;
+new PagefindUI({element:"#search",showSubResults:true,showImages:false,translations:{placeholder:el.dataset.placeholder}})});</script>

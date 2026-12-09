@@ -1,0 +1,13 @@
+<section class="dl" id="download">
+  <canvas id="field2" aria-hidden="true"></canvas>
+  <div class="wrap inner">
+    <div class="cap" style="color:var(--dim);margin-bottom:22px"><b style="color:var(--run);font-weight:500;margin-right:10px">07</b>{{ T "dl_cap" }}</div>
+    <h2>{{ T "dl_h" }}</h2>
+    <div class="meta mono">{{ with hugo.Data.releases }}{{ with .version }}{{ . }} · {{ end }}{{ with .date }}{{ . }} · {{ end }}{{ end }}<a href="{{ "/changelog/" | relLangURL }}">{{ T "dl_changelog" }}</a> · <a href="{{ "/download/" | relLangURL }}">{{ T "dl_all" }}</a></div>
+    {{ partial "platforms.html" . }}
+    <div class="req">
+      <div><b>{{ T "req_agent_h" }}</b> {{ T "req_agent_p" }}</div>
+      <div><b>{{ T "req_src_h" }}</b> <code>cmake -S . -B build &amp;&amp; cmake --build build</code>, {{ T "req_src_p" }}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+baseURL = "https://ycode.dev/"   # placeholder until the domain is decided
+title = "YCode"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+buildFuture = true   # a release's changelog entry shows before its day (marked "not released yet")
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  # where the screenshots and videos are served from (tools/site/media.py in the ycode repository makes them):
+  # "/media/" while previewing (scripts/sync-media.sh copies them into static/media), the bucket's URL when deployed
+  mediaBase = "/media/"
+  repo = "https://github.com/yuWorm/ycode"   # placeholder until the repository is public
+  version = "0.2.0"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+[markup.highlight]
+  noClasses = false
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    contentDir = "content/en"
+    weight = 1
+  [languages.zh]
+    label = "简体中文"
+    locale = "zh-CN"
+    contentDir = "content/zh"
+    weight = 2
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML", "RSS"]
+
+[minify]
+  minifyOutput = true

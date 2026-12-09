@@ -1,0 +1,148 @@
+{{ define "bodyclass" }}home{{ end }}
+{{ define "main" }}
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <div class="wrap copy">
+    <div>
+      <h1>{{ T "hero_title" }}</h1>
+      <p>{{ T "hero_lede" }}</p>
+    </div>
+    <div class="act">
+      <small>{{ T "hero_meta" }}</small>
+      <div class="row">
+        <div class="found" title="{{ T "hero_found_tip" }}"><span class="p">›</span><span id="found" data-ok="{{ T "found_ok" }}" data-lines="{{ slice (T "found_1") (T "found_2") (T "found_3") | jsonify }}"></span><span class="curs"></span></div>
+        <a class="go cap" href="{{ "/download/" | relLangURL }}" id="heroDl" data-mac="{{ T "dl_mac" }}" data-win="{{ T "dl_win" }}" data-linux="{{ T "dl_linux" }}">{{ T "dl_mac" }} <span>›</span></a>
+      </div>
+    </div>
+  </div>
+  <a class="more cap" href="#native">{{ T "scroll" }}<i>⌄</i></a>
+</section>
+
+<section class="s" id="native" style="border-top:0;padding-top:72px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>01</b>{{ T "native_cap" }}</div>
+      <div><h2>{{ T "native_h" }}</h2><p>{{ T "native_p" }}</p></div>
+    </div>
+    <div class="nums reveal">
+      <div class="num"><b>~<span class="cnt" data-to="4">4</span><small>MB</small></b><span>{{ T "num_size" }}</span></div>
+      <div class="num"><b>~<span class="cnt" data-to="200">200</span><small>MS</small></b><span>{{ T "num_start" }}</span></div>
+      <div class="num"><b><span class="cnt" data-to="34">34</span><small>MS</small></b><span>{{ T "num_open" }}</span></div>
+      <div class="num"><b><span class="cnt" data-to="60">60</span><small>FPS</small></b><span>{{ T "num_fps" }}</span></div>
+    </div>
+    <div class="nums2 reveal"><div><b>4–6 MB</b><span>{{ T "num_resident" }}</span></div><div><b>0</b><span>{{ T "num_runtime" }}</span></div><div><b>&lt;0.5 ms</b><span>{{ T "num_frame" }}</span></div></div>
+    <p class="fine">{{ T "native_fine" }} <a href="{{ site.Params.repo }}/blob/main/docs/testing.md">docs/testing.md</a></p>
+    <div class="reveal" style="margin-top:40px"><div class="frame">{{ partial "clip.html" (dict "name" "long-scroll" "label" (T "native_clip")) }}</div><div class="tagv">{{ T "native_clip" }}</div></div>
+  </div>
+</section>
+
+<section class="s" id="window">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>02</b>{{ T "window_cap" }}</div>
+      <div><h2>{{ T "window_h" }}</h2><p>{{ T "window_p" }}</p></div>
+    </div>
+    <div class="reveal">
+      <div class="frame">{{ partial "clip.html" (dict "name" "turn-video" "label" (T "window_clip")) }}</div>
+      <div class="tagv">{{ T "window_clip" }}</div>
+    </div>
+    <div class="layouts reveal">
+      <div class="lhead"><div><h3>{{ T "layouts_h" }}</h3><p>{{ T "layouts_p" }}</p></div>
+        <div class="seg" data-seg="lstack"><button class="on" data-i="0">{{ T "layout_c" }}</button><button data-i="1">{{ T "layout_a" }}</button><button data-i="2">{{ T "layout_bench" }}</button></div></div>
+      <div class="frame lstack" id="lstack">
+        <div class="on">{{ partial "shot.html" (dict "name" "layout-c" "alt" (T "layout_c")) }}</div>
+        <div class="off">{{ partial "shot.html" (dict "name" "layout-a" "alt" (T "layout_a")) }}</div>
+        <div class="off">{{ partial "shot.html" (dict "name" "layout-bench" "alt" (T "layout_bench")) }}</div>
+      </div>
+    </div>
+    <div class="agents cap reveal">
+      <div>Claude Code</div><div>Codex</div><div>OpenCode</div><div>Cursor Agent</div><div>Antigravity</div><div>omp</div><div>{{ T "agents_any" }}</div>
+    </div>
+    <div class="agents-note">{{ T "agents_note" }}</div>
+  </div>
+</section>
+
+<section class="s" id="dock">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>03</b>{{ T "dock_cap" }}</div>
+      <div><h2>{{ T "dock_h" }}</h2><p>{{ T "dock_p" }}</p></div>
+    </div>
+    <div class="dockgrid reveal">
+      <div class="dockstage">
+        <div class="dvid" id="dvid">
+          <div class="frame on">{{ partial "clip.html" (dict "name" "dock-video") }}</div>
+          <div class="frame off">{{ partial "clip.html" (dict "name" "dock-bottom-video") }}</div>
+        </div>
+        <div class="seg small" data-seg="dvid"><button class="on" data-i="0">{{ T "dock_side" }}</button><button data-i="1">{{ T "dock_bottom" }}</button></div>
+      </div>
+      <div class="states">
+        <div class="st"><i style="background:var(--run)"></i><div><b>{{ T "st_run" }}</b><span>{{ T "st_run_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--wait)"></i><div><b>{{ T "st_wait" }}</b><span>{{ T "st_wait_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--err)"></i><div><b>{{ T "st_err" }}</b><span>{{ T "st_err_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--rev)"></i><div><b>{{ T "st_rev" }}</b><span>{{ T "st_rev_p" }}</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ $tour := slice
+  (dict "k" "conv" "m" "turn-video" "clip" true) (dict "k" "checkpoint" "m" "checkpoint-video" "clip" true)
+  (dict "k" "notes" "m" "annotate-video" "clip" true) (dict "k" "worktree" "m" "worktree-thread") (dict "k" "editor" "m" "editor-markdown")
+  (dict "k" "term" "m" "terminal") (dict "k" "git" "m" "git-view") (dict "k" "bot" "m" "bot") (dict "k" "usage" "m" "usage") }}
+<section class="s" id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>04</b>{{ T "tour_cap" }}</div>
+      <div><h2>{{ T "tour_h" }}</h2><p>{{ T "tour_p" }}</p></div>
+    </div>
+    <div class="tour reveal">
+      <div class="tlist" id="tlist">{{ range $i, $t := $tour }}<button class="ti"><div class="n">{{ printf "%02d" (add $i 1) }}</div><b>{{ T (printf "tour_%s" $t.k) }}</b><span>{{ T (printf "tour_%s_sub" $t.k) }}</span><div class="bar"></div></button>{{ end }}</div>
+      <div class="media" id="media">{{ range $tour }}<div class="slot">{{ if .clip }}{{ partial "clip.html" (dict "name" .m "class" "tv") }}{{ else }}{{ partial "shot.html" (dict "name" .m "alt" (T (printf "tour_%s" .k))) }}{{ end }}</div>{{ end }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>05</b>{{ T "trust_cap" }}</div>
+      <div><h2>{{ T "trust_h" }}</h2></div>
+    </div>
+    <div class="cards reveal">
+      {{ range slice "a" "b" "c" }}<div class="c"><div class="n cap">{{ T (printf "trust_%s_n" .) }}</div><h3>{{ T (printf "trust_%s_h" .) }}</h3><p>{{ T (printf "trust_%s_p" .) | safeHTML }}</p></div>{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>06</b>{{ T "themes_cap" }}</div>
+      <div><h2>{{ T "themes_h" }}</h2><p>{{ T "themes_p" }}</p></div>
+    </div>
+    <div class="cmp reveal" id="cmp">
+      <div class="l">{{ partial "shot.html" (dict "name" "layout-c" "theme" "light" "alt" (T "themes_light")) }}</div>
+      <div class="r">{{ partial "shot.html" (dict "name" "layout-c" "alt" (T "themes_dark")) }}</div>
+      <div class="knob"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="{{ T "themes_compare" }}">
+    </div>
+    <div class="frame reveal" style="margin-top:20px">{{ partial "shot.html" (dict "name" "themes-wall" "alt" (T "themes_wall")) }}</div>
+    <div class="tagv">{{ T "themes_wall_cap" }}</div>
+  </div>
+</section>
+
+{{ partial "download-band.html" . }}
+
+<section class="s">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>08</b>{{ T "faq_cap" }}</div>
+      <div class="faq">
+        {{ range $i, $n := slice 1 2 3 4 5 }}<details><summary><span class="n">{{ printf "%02d" $n }}</span>{{ T (printf "faq_%d_q" $n) }}</summary><p>{{ T (printf "faq_%d_a" $n) }}</p></details>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

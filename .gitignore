@@ -1,0 +1,9 @@
+public/
+resources/
+.hugo_build.lock
+static/media/
+# made by scripts/: from the ycode repository and GitHub at build time
+content/*/changelog/[0-9]*.md
+content/*/credits.md
+data/releases.json
+data/media.json

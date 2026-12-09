@@ -1,0 +1,2 @@
+{{- /* {{< clip "name" "what it shows" >}} in a page: a video made by tools/site/media.py */ -}}
+<figure class="docshot frame">{{ partial "clip.html" (dict "name" (.Get 0) "label" (.Get 1)) }}{{ with .Get 1 }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

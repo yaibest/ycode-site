@@ -1,0 +1,2 @@
+{{- /* {{< shot "name" "alt text" >}} in a page: a picture made by tools/site/media.py */ -}}
+<figure class="docshot frame">{{ partial "shot.html" (dict "name" (.Get 0) "alt" (.Get 1) "sizes" "(max-width: 900px) 100vw, 760px") }}</figure>

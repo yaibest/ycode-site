@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="page wrap narrow">
+  <header class="phead"><div class="cap">{{ T "changelog" }}</div><h1>{{ .Title }}</h1><p>{{ T "changelog_intro" }} {{ with .OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">{{ T "changelog_rss" }}</a>{{ end }}</p></header>
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="release prose" id="v{{ .Params.version }}" data-pagefind-body>
+    <div class="rhead"><h2><a href="{{ .RelPermalink }}">{{ .Params.version }}</a></h2><span class="mono">{{ if .Params.released }}{{ .Date | time.Format ":date_long" }}{{ else }}{{ T "changelog_unreleased" }}{{ end }}</span></div>
+    {{ .Content }}
+  </article>
+  {{ end }}
+</div>
+{{ end }}

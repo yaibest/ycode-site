@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="page wrap narrow">
+  <header class="phead"><div class="cap"><a href="{{ "/changelog/" | relLangURL }}">{{ T "changelog" }}</a></div><h1>{{ .Params.version }}</h1>
+    <p class="mono">{{ if .Params.released }}{{ .Date | time.Format ":date_long" }}{{ else }}{{ T "changelog_unreleased" }}{{ end }}</p></header>
+  <article class="release prose" data-pagefind-body>{{ .Content }}</article>
+</div>
+{{ end }}
