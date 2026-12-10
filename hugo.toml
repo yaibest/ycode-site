@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term"]
   # where the screenshots and videos are served from (tools/site/media.py in the ycode repository makes them):
   # "/media/" while previewing (scripts/sync-media.sh copies them into static/media), the bucket's URL when deployed
   mediaBase = "/media/"
-  repo = "https://github.com/yuWorm/ycode"   # placeholder until the repository is public
+  repo = "https://github.com/yaibest/ycode"
   version = "0.2.0"
 
 [markup.goldmark.renderer]

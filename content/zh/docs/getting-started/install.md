@@ -37,7 +37,7 @@ macOS 版还没有经过公证，所以第一次双击时系统会拒绝打开�
 需要 git、CMake 3.16 及以上和一个 C 编译器（macOS 上装 Xcode Command Line Tools 即可）。YCode 用到的终端库已经按平台预先编译好放在仓库里，不需要再装别的。
 
 ```sh
-git clone https://github.com/yuWorm/ycode.git
+git clone https://github.com/yaibest/ycode.git
 cd ycode
 ```
 

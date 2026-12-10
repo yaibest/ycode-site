@@ -37,7 +37,7 @@ After that, YCode opens normally.
 You need git, CMake 3.16 or later and a C compiler (on macOS, the Xcode Command Line Tools). The terminal library YCode uses comes prebuilt in the repository for each platform, so you don't need anything else.
 
 ```sh
-git clone https://github.com/yuWorm/ycode.git
+git clone https://github.com/yaibest/ycode.git
 cd ycode
 ```
 

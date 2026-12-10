@@ -20,7 +20,7 @@ def get(url, token):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--repo', default=os.environ.get('YCODE_REPO', 'yuWorm/ycode'))
+    ap.add_argument('--repo', default=os.environ.get('YCODE_REPO', 'yaibest/ycode'))
     a = ap.parse_args()
     token = os.environ.get('GITHUB_TOKEN')
     out = {}
