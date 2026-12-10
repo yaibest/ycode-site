@@ -13,7 +13,7 @@ weight: 1
 | Windows | Windows 10 or later, x64 | Preview |
 | Linux | glibc 2.28 or later, x64 or arm64 | Preview |
 
-YCode is a single native app: about 4 MB to download, about 8 MB installed. It does not install any agent and it does not bundle Node. You install and sign in to the agents yourself (see [Connect your agents](../agents/)).
+YCode is a single native app: a download of about 4 MB. It does not install any agent and it does not bundle Node. You install and sign in to the agents yourself (see [Connect your agents](../agents/)).
 
 ## Get a package
 

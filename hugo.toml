@@ -1,4 +1,4 @@
-baseURL = "https://ycode.dev/"   # placeholder until the domain is decided
+baseURL = "https://code.yai.best/"
 title = "YCode"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false

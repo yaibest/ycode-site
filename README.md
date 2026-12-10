@@ -1,4 +1,4 @@
-# ycode.dev
+# code.yai.best
 
 The website of [ycode](https://github.com/yaibest/ycode): the home page, downloads, the changelog and the docs, in
 English (`/`) and Chinese (`/zh/`). Hugo builds it, Pagefind makes its search, Cloudflare Pages serves it.

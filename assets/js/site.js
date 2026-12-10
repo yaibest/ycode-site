@@ -1,4 +1,4 @@
-/* ycode.dev: one script for every page; each part runs only when its element is there */
+/* code.yai.best: one script for every page; each part runs only when its element is there */
 
 (function(){
 "use strict";

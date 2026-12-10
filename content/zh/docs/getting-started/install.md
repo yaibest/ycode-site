@@ -13,7 +13,7 @@ weight: 1
 | Windows | Windows 10 及以上，x64 | 预览版 |
 | Linux | glibc 2.28 及以上，x64 或 arm64 | 预览版 |
 
-YCode 是一个原生应用：下载约 4 MB，装好约 8 MB。它不替你安装任何 agent，也不自带 Node。agent 由你自己安装、自己登录（见[接上你的 agent](../agents/)）。
+YCode 是一个原生应用：安装包约 4 MB。它不替你安装任何 agent，也不自带 Node。agent 由你自己安装、自己登录（见[接上你的 agent](../agents/)）。
 
 ## 获取安装包
 
