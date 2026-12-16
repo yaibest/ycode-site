@@ -24,7 +24,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        for k in ('href', 'src', 'poster', 'data-src'):
+        for k in ('href', 'src', 'poster', 'data-src', 'data-poster'):
             if a.get(k):
                 self.refs.append(a[k])
         if a.get('srcset'):
@@ -65,6 +65,8 @@ def main():
             if path.startswith('/media/'):
                 if known_media and path[len('/media/'):] not in known_media:
                     errors.append('%s: media %s not in data/media.json' % (p, path))
+                elif not os.path.isfile(os.path.join(pub, path.lstrip('/'))):
+                    errors.append('%s: missing media file %s' % (p, path))
                 continue
             if path.startswith('/pagefind/'):
                 continue   # (made after the build)

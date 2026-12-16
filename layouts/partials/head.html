@@ -12,7 +12,7 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ with partial "media-url.html" (dict "name" "layout-c" "file" "jpg-1600") }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+{{ with partial "media-url.html" (dict "name" "layout-bench" "file" "jpg-1600") }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 <link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
 {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

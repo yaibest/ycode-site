@@ -7,6 +7,7 @@
     <div>
       <h1>{{ T "hero_title" }}</h1>
       <p>{{ T "hero_lede" }}</p>
+      {{ partial "watch.html" (dict "name" "ycode-tour" "label" (T "watch_film")) }}
     </div>
     <div class="act">
       <small>{{ T "hero_meta" }}</small>
@@ -72,10 +73,11 @@
     <div class="dockgrid reveal">
       <div class="dockstage">
         <div class="dvid" id="dvid">
-          <div class="frame on">{{ partial "clip.html" (dict "name" "dock-video") }}</div>
-          <div class="frame off">{{ partial "clip.html" (dict "name" "dock-bottom-video") }}</div>
+          <div class="frame on">{{ partial "clip.html" (dict "name" "dock-bottom-video" "label" (T "dock_bottom")) }}</div>
+          <div class="frame off">{{ partial "clip.html" (dict "name" "dock-video" "label" (T "dock_side")) }}</div>
         </div>
-        <div class="seg small" data-seg="dvid"><button class="on" data-i="0">{{ T "dock_side" }}</button><button data-i="1">{{ T "dock_bottom" }}</button></div>
+        <div class="seg small" data-seg="dvid"><button class="on" data-i="0">{{ T "dock_bottom" }}</button><button data-i="1">{{ T "dock_side" }}</button></div>
+        {{ partial "watch.html" (dict "name" "dock-tour" "label" (T "watch_dock")) }}
       </div>
       <div class="states">
         <div class="st"><i style="background:var(--run)"></i><div><b>{{ T "st_run" }}</b><span>{{ T "st_run_p" }}</span></div></div>

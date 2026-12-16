@@ -139,21 +139,50 @@ var me=document.querySelector('.plat[data-os="'+os+'"]'); if(me) me.classList.ad
   if(reduce||!lines.length) el.innerHTML=mark(lines[0]||""); else step();
 })();
 
+/* ================= user-initiated films ================= */
+document.querySelectorAll("a.watch").forEach(function(link){
+  var dialog=document.getElementById(link.getAttribute("aria-controls"));
+  if(!dialog||!dialog.showModal) return;
+  var video=dialog.querySelector("video");
+  link.addEventListener("click",function(event){
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0) return;
+    event.preventDefault();
+    dialog.showModal();
+    if(!video.hasAttribute("src")){
+      video.poster=video.dataset.poster;
+      video.querySelectorAll("track").forEach(function(t){t.src=t.dataset.src});
+      video.src=link.href;
+    }
+    video.play().catch(function(){ /* Native controls remain available. */ });
+  });
+  dialog.addEventListener("click",function(e){if(e.target===dialog) dialog.close()});
+  dialog.addEventListener("close",function(){video.pause()});
+});
+
 /* ================= a video's sources set when it is first wanted ================= */
 function load(v){if(!v.dataset.loaded){[].forEach.call(v.querySelectorAll("source"),function(x){x.src=x.dataset.src});v.load();v.dataset.loaded=1}}
 
 /* ================= the tour: built by the page, advanced here; only the shown slot's video plays ================= */
 (function(){
   var tl=document.getElementById("tlist"), md=document.getElementById("media"); if(!tl||!md) return;
-  var cur=0, t0=0, DUR=7000, paused=reduce;
+  var cur=0, t0=0, DUR=7000, paused=reduce, visible=false;
   function play(i){[].forEach.call(md.children,function(e,k){var v=e.querySelector("video");if(!v)return;
-      if(k===i&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()})}
-  function go(i){cur=i;t0=performance.now();DUR=md.children[i].querySelector("video")?12000:6000;play(i);
+      if(k===i&&visible&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()})}
+  function go(i){cur=i;t0=performance.now();
+    var clip=md.children[i].querySelector("video");
+    DUR=clip?(Number(clip.dataset.seconds)||12)*1000:6000;
+    play(i);
     [].forEach.call(tl.children,function(e,k){e.classList.toggle("on",k===i);e.querySelector(".bar").style.width="0"});
     [].forEach.call(md.children,function(e,k){e.classList.toggle("on",k===i)});}
   [].forEach.call(tl.children,function(b,i){b.onclick=function(){paused=true;go(i)}});
   go(0);
+  var observer=new IntersectionObserver(function(entries){
+    visible=entries[0].isIntersecting;
+    if(visible) go(cur); else play(-1);
+  });
+  observer.observe(md);
   (function tick(now){
+    if(!visible){requestAnimationFrame(tick);return}
     var p=Math.min(1,(now-t0)/DUR);
     tl.children[cur].querySelector(".bar").style.width=(paused?100:p*100)+"%";
     if(!paused&&p>=1) go((cur+1)%tl.children.length);
@@ -186,7 +215,7 @@ function load(v){if(!v.dataset.loaded){[].forEach.call(v.querySelectorAll("sourc
   b.onclick=function(e){var t=e.target.closest("button");if(!t)return;var i=+t.dataset.i;
     [].forEach.call(b.children,function(x,k){x.classList.toggle("on",k===i)});
     [].forEach.call(st.children,function(x,k){x.classList.toggle("on",k===i);x.classList.toggle("off",k!==i);var v=x.querySelector("video");
-      if(v){if(k===i&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()}})}
+      if(v){if(k===i&&visible&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()}})}
 });
 
 /* ================= light / dark comparison, the sections fading in ================= */

@@ -58,33 +58,32 @@ A folded project's name shimmers while one of its threads is running. See [Organ
 
 ## The project Dock
 
-The Dock shows each project as a tile, with its initials or a picture, and the state of its threads:
+Each project has a tile with initials, a short label or a picture. Different threads in a project can be in different states at once.
 
-| State | What you see |
+| State | Indicator |
 |---|---|
-| Waiting for you | A count badge |
-| Failed | A "!" |
-| Ready for review | A green dot |
-| Running | A light moving round the tile's edge |
-| Done, not seen yet | A blue dot |
+| Waiting for you | Amber count badge |
+| Failed | Red exclamation mark |
+| Working | Spinning blue ring |
+| Done and ready to review | Green dot |
 
-When several apply, the tile shows the most urgent one, in the order of this table.
+An error takes priority over the waiting count in the same corner. A ring and a green dot can appear together.
 
-{{< shot "dock-waiting" "A Dock tile with a thread waiting for approval" >}}
+{{< shot "dock-waiting" "The side Dock showing a thread waiting for approval" >}}
 
-Click a tile to go to the project. If a thread there is waiting for you, you land on the oldest one. Hover a tile to see a card with the project's full name, what it's doing, and the threads that are waiting or failed, so you can jump straight to them. Right-click a tile to start a new thread, choose a picture, show its initials, find a picture in its folder, or remove the project. Drag tiles to reorder them. **+** at the end adds a project.
+Hover over a tile to see the project's threads grouped by status. Click a row to open that thread. Drag tiles to reorder projects, right-click to start a thread or change the icon, and use **+** to add a project.
 
 ### Where the Dock goes
 
 The Dock is set in **Settings › Appearance › Layout › Project Dock**:
 
 - **Side**: a column of tiles beside the sidebar.
-- **Bottom**: a handle in the middle of the status bar, one colored dot per project. Hover or click it and the Dock pops up. When a project starts waiting for you while the Dock is closed, the handle sends out a ripple.
+- **Bottom**: place the handle in the status bar or on the top edge of the message box. Each dot represents a project. Hover or click to open the Dock.
 - **Auto**: the side while the sidebar shows, the bottom while it's hidden.
 
 In the IDE layout the Dock is off until you turn it on. The workbench always has one (Auto by default), and the thread page has none. **Project tiles** in the same settings group sets how a project without a picture looks: **Solid**, **Plain** or **Gradient**.
 
-{{< shot "dock-bottom" "The Dock at the bottom of the window" >}}
+{{< shot "dock-bottom" "The Dock above the message box with threads grouped by status" >}}
 
 | Shortcut (macOS) | Windows and Linux | Does |
 |---|---|---|

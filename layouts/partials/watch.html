@@ -1,0 +1,18 @@
+{{- /* A direct MP4 link also works with JavaScript disabled. No player requests before activation. */ -}}
+{{- $name := .name -}}
+{{- $label := .label -}}
+{{- with partial "media-entry.html" . -}}
+{{- $url := partial "media-url.html" (dict "name" $name "file" "mp4") -}}
+{{- $poster := partial "media-url.html" (dict "name" $name "file" "jpg") -}}
+<a class="watch" href="{{ $url }}" aria-haspopup="dialog" aria-controls="{{ $name }}">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.5v9l7-4.5z" fill="currentColor"/></svg>
+  {{ $label }} <span>{{ printf "0:%02d" (int .seconds) }}</span>
+</a>
+<dialog class="film" id="{{ $name }}" aria-label="{{ $label }}">
+  <form method="dialog"><span>{{ $label }}</span><button aria-label="{{ T "film_close" }}" autofocus>×</button></form>
+  <video controls playsinline preload="none" width="{{ .w }}" height="{{ .h }}" data-poster="{{ $poster }}" aria-label="{{ $label }}">
+    <track kind="subtitles" srclang="zh-CN" label="简体中文" data-src="{{ printf "subtitles/%s.zh.vtt" $name | relURL }}"{{ if eq site.Language.Lang "zh" }} default{{ end }}>
+    <a href="{{ $url }}">{{ $label }}</a>
+  </video>
+</dialog>
+{{- end -}}

@@ -13,8 +13,11 @@ CI (`.github/workflows/site.yml`) runs the same build, `scripts/ci-build.sh`, wi
 release "media" (ycode's `tools/site/publish-media.sh` uploads it), and deploys to Cloudflare Pages: `main` to the site,
 a pull request to a preview address. ycode's `tools/site/setup-cicd.sh` walks through setting it all up once.
 
-```sh
-```
+The home page also reads two optional clips from the media release. The entries
+`ycode-tour` and `dock-tour` in each language's dark manifest point to shared MP4s and JPEG
+posters. Include the duration in seconds. The links are hidden if the entries are absent.
+When replacing either film, update the matching Chinese track in `static/subtitles/`.
+The player loads the film on click. A direct MP4 link works without JavaScript.
 
 | Where | What |
 |---|---|
