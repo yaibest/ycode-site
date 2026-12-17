@@ -17,7 +17,10 @@ The home page also reads two optional clips from the media release. The entries
 `ycode-tour` and `dock-tour` in each language's dark manifest point to shared MP4s and JPEG
 posters. Include the duration in seconds. The links are hidden if the entries are absent.
 When replacing either film, update the matching Chinese track in `static/subtitles/`.
-The player loads the film on click. A direct MP4 link works without JavaScript.
+The homepage shows the localized `layout-bench` still over the inline player. On desktop, a short
+muted excerpt from `dock-bottom-video` plays once when most of the player is visible unless reduced
+motion or data saving is enabled. The film loads on click. The Dock section has a separate dialog.
+Both films have direct MP4 links for visitors without JavaScript.
 
 | Where | What |
 |---|---|

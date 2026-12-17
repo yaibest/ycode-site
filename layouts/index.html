@@ -1,33 +1,80 @@
 {{ define "bodyclass" }}home{{ end }}
 {{ define "main" }}
-<section class="hero">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="vignette"></div>
-  <div class="wrap copy">
-    <div>
-      <h1>{{ T "hero_title" }}</h1>
-      <p>{{ T "hero_lede" }}</p>
-      {{ partial "watch.html" (dict "name" "ycode-tour" "label" (T "watch_film")) }}
+{{ $film := partial "media-entry.html" (dict "name" "ycode-tour") }}
+{{ $url := partial "media-url.html" (dict "name" "ycode-tour" "file" "mp4") }}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro wrap">
+    <div class="particle-mark" aria-hidden="true"><canvas id="field"></canvas></div>
+    <h1 id="hero-title">{{ T "hero_title" }}<span>{{ T "hero_accent" }}</span></h1>
+    <p>{{ T "hero_lede" }}</p>
+    <div class="actions">
+      <a class="go" href="{{ "/download/" | relLangURL }}" id="heroDl" data-mac="{{ T "dl_mac" }}" data-win="{{ T "dl_win" }}" data-linux="{{ T "dl_linux" }}">{{ T "dl_mac" }} <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+      {{ with $url }}
+      <a href="{{ . }}" class="watch-tour" aria-controls="ycode-tour">
+        {{ partial "play.html" }}{{ T "watch_film" }} <span>{{ printf "0:%02d" (int $film.seconds) }}</span>
+      </a>
+      {{ end }}
     </div>
-    <div class="act">
-      <small>{{ T "hero_meta" }}</small>
-      <div class="row">
-        <div class="found" title="{{ T "hero_found_tip" }}"><span class="p">›</span><span id="found" data-ok="{{ T "found_ok" }}" data-lines="{{ slice (T "found_1") (T "found_2") (T "found_3") | jsonify }}"></span><span class="curs"></span></div>
-        <a class="go cap" href="{{ "/download/" | relLangURL }}" id="heroDl" data-mac="{{ T "dl_mac" }}" data-win="{{ T "dl_win" }}" data-linux="{{ T "dl_linux" }}">{{ T "dl_mac" }} <span>›</span></a>
+    <small>{{ T "hero_meta" }}</small>
+  </div>
+  <div class="wrap showcase" id="tour">
+    <div class="cinema">
+      {{ partial "shot.html" (dict "name" "layout-bench" "alt" (T "hero_cover") "eager" true "sizes" "(max-width: 1280px) 94vw, 1200px") }}
+      {{ with $url }}
+        {{ with partial "media-url.html" (dict "name" "dock-bottom-video" "file" "mp4") }}
+        <video class="teaser" muted playsinline preload="none" data-src="{{ . }}" aria-hidden="true"></video>
+        {{ end }}
+        <a href="{{ . }}" class="cover-play" aria-controls="ycode-tour">
+          <span class="play-symbol">{{ partial "play.html" }}</span>
+          <span class="play-title">{{ T "watch_full" }} <span>{{ printf "0:%02d" (int $film.seconds) }}</span></span>
+        </a>
+        <button class="stop-teaser" type="button" aria-label="{{ T "stop_teaser" }}" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
+        </button>
+        {{ partial "film.html" (dict "name" "ycode-tour" "label" (T "watch_full") "url" . "inline" true) }}
+        <button class="close-tour" type="button" aria-label="{{ T "film_close" }}" hidden>×</button>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="s" id="dock">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="cap"><b>01</b>{{ T "dock_cap" }}</div>
+      <div><h2>{{ T "dock_h" }}</h2><p>{{ T "dock_p" }}</p></div>
+    </div>
+    <div class="dockgrid reveal">
+      <div class="dockstage">
+        <div class="dvid" id="dvid">
+          <div class="frame on">{{ partial "clip.html" (dict "name" "dock-bottom-video" "label" (T "dock_bottom")) }}</div>
+          <div class="frame off">{{ partial "clip.html" (dict "name" "dock-video" "label" (T "dock_side")) }}</div>
+        </div>
+        <div class="seg small" data-seg="dvid"><button class="on" data-i="0">{{ T "dock_bottom" }}</button><button data-i="1">{{ T "dock_side" }}</button></div>
+        {{ partial "watch.html" (dict "name" "dock-tour" "label" (T "watch_dock")) }}
+      </div>
+      <div class="states">
+        <div class="st"><i style="background:var(--run)"></i><div><b>{{ T "st_run" }}</b><span>{{ T "st_run_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--wait)"></i><div><b>{{ T "st_wait" }}</b><span>{{ T "st_wait_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--err)"></i><div><b>{{ T "st_err" }}</b><span>{{ T "st_err_p" }}</span></div></div>
+        <div class="st"><i style="background:var(--rev)"></i><div><b>{{ T "st_rev" }}</b><span>{{ T "st_rev_p" }}</span></div></div>
       </div>
     </div>
   </div>
-  <a class="more cap" href="#native">{{ T "scroll" }}<i>⌄</i></a>
 </section>
 
-<section class="s" id="native" style="border-top:0;padding-top:72px">
+<section class="s" id="native">
   <div class="wrap">
     <div class="head reveal">
-      <div class="cap"><b>01</b>{{ T "native_cap" }}</div>
+      <div class="cap"><b>02</b>{{ T "native_cap" }}</div>
       <div><h2>{{ T "native_h" }}</h2><p>{{ T "native_p" }}</p></div>
     </div>
+    {{ $sizeMB := 0 }}
+    {{ with hugo.Data.releases }}{{ range .assets }}
+      {{ if and .size (strings.HasSuffix .name ".dmg") }}{{ $sizeMB = int (math.Round (div .size 1000000.0)) }}{{ end }}
+    {{ end }}{{ end }}
     <div class="nums reveal">
-      <div class="num"><b>~<span class="cnt" data-to="4">4</span><small>MB</small></b><span>{{ T "num_size" }}</span></div>
+      <div class="num"><b>{{ with $sizeMB }}~<span class="cnt" data-to="{{ . }}">{{ . }}</span><small>MB</small>{{ else }}—{{ end }}</b><span>{{ T "num_size" }}</span></div>
       <div class="num"><b>~<span class="cnt" data-to="200">200</span><small>MS</small></b><span>{{ T "num_start" }}</span></div>
       <div class="num"><b><span class="cnt" data-to="34">34</span><small>MS</small></b><span>{{ T "num_open" }}</span></div>
       <div class="num"><b><span class="cnt" data-to="60">60</span><small>FPS</small></b><span>{{ T "num_fps" }}</span></div>
@@ -41,7 +88,7 @@
 <section class="s" id="window">
   <div class="wrap">
     <div class="head reveal">
-      <div class="cap"><b>02</b>{{ T "window_cap" }}</div>
+      <div class="cap"><b>03</b>{{ T "window_cap" }}</div>
       <div><h2>{{ T "window_h" }}</h2><p>{{ T "window_p" }}</p></div>
     </div>
     <div class="reveal">
@@ -61,31 +108,6 @@
       <div>Claude Code</div><div>Codex</div><div>OpenCode</div><div>Cursor Agent</div><div>Antigravity</div><div>omp</div><div>{{ T "agents_any" }}</div>
     </div>
     <div class="agents-note">{{ T "agents_note" }}</div>
-  </div>
-</section>
-
-<section class="s" id="dock">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="cap"><b>03</b>{{ T "dock_cap" }}</div>
-      <div><h2>{{ T "dock_h" }}</h2><p>{{ T "dock_p" }}</p></div>
-    </div>
-    <div class="dockgrid reveal">
-      <div class="dockstage">
-        <div class="dvid" id="dvid">
-          <div class="frame on">{{ partial "clip.html" (dict "name" "dock-bottom-video" "label" (T "dock_bottom")) }}</div>
-          <div class="frame off">{{ partial "clip.html" (dict "name" "dock-video" "label" (T "dock_side")) }}</div>
-        </div>
-        <div class="seg small" data-seg="dvid"><button class="on" data-i="0">{{ T "dock_bottom" }}</button><button data-i="1">{{ T "dock_side" }}</button></div>
-        {{ partial "watch.html" (dict "name" "dock-tour" "label" (T "watch_dock")) }}
-      </div>
-      <div class="states">
-        <div class="st"><i style="background:var(--run)"></i><div><b>{{ T "st_run" }}</b><span>{{ T "st_run_p" }}</span></div></div>
-        <div class="st"><i style="background:var(--wait)"></i><div><b>{{ T "st_wait" }}</b><span>{{ T "st_wait_p" }}</span></div></div>
-        <div class="st"><i style="background:var(--err)"></i><div><b>{{ T "st_err" }}</b><span>{{ T "st_err_p" }}</span></div></div>
-        <div class="st"><i style="background:var(--rev)"></i><div><b>{{ T "st_rev" }}</b><span>{{ T "st_rev_p" }}</span></div></div>
-      </div>
-    </div>
   </div>
 </section>
 

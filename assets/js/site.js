@@ -39,7 +39,7 @@ var LV=6, DL=4;
 function Field(cv,opts){
   var g=cv.getContext("2d"), W=0,H=0,DPR=1;
   var area=Math.max(1,cv.clientWidth*cv.clientHeight);
-  var N=opts.logo?Math.min(9000,Math.round(area/140)):0;
+  var N=opts.logo?Math.max(1900,Math.min(4800,Math.round(area/100))):0;
   var D=Math.round((opts.logo?N*.35:area/420));
   D=Math.min(D,4000);
   var to=N?sampleLogo(N):null, from=N?cloud(N,1.9,.35):null, dust=cloud(D,1.55,.55);
@@ -48,39 +48,39 @@ function Field(cv,opts){
   for(i=0;i<N+D;i++) tw[i]=Math.random()*6.283;
   var buckets=[]; for(i=0;i<LV*DL;i++) buckets.push([]);
   var mx=-1e4,my=-1e4,tx=0,ty=0,rx=0,ry=0,t0=performance.now(),running=false,visible=false;
-  if(opts.interactive){
+  if(opts.interactive&&!reduce){
     addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tx=mx/W-.5;ty=my/H-.5},{passive:true});
     document.addEventListener("pointerleave",function(){mx=my=-1e4});
   }
-  function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+  function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR); if(reduce)start()}
   addEventListener("resize",resize); resize();
   function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3)}
 
   function frame(now){
     if(!running) return;
-    var t=(now-t0)/1000, T=now/1000;
+    var t=(now-t0)/1000, T=reduce?0:now/1000;
     rx+=(ty*.35-rx)*.05; ry+=(tx*.6-ry)*.05;
     var ay=Math.sin(T*.25)*.32+ry, ax=Math.sin(T*.18)*.08+rx;
     var cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
-    var narrow=W<700, scale=Math.min(W,H)*(opts.size||(narrow?.38:.34)), CX=W*opts.center[0], CY=H*(narrow&&opts.logo?.36:opts.center[1]), F=5;
+    var narrow=W<700, scale=Math.min(W,H)*opts.size, CX=W*opts.center[0], CY=H*opts.center[1], F=5;
     var ph=(T%5.5)/5.5, pass=Math.floor(T/5.5)%BAND.length, bc=-1.9+ph*3.8;
     for(var b=0;b<buckets.length;b++) buckets[b].length=0;
     for(var i=0;i<N+D;i++){
       var x,y,z,core=i<N;
       if(core){
-        var k=reduce?1:ease((t-delay[i])/1.8), j=i*3;
+        var k=reduce?1:ease((t-delay[i]*.65)/1.15), j=i*3;
         x=from[j]+(to[j]-from[j])*k; y=from[j+1]+(to[j+1]-from[j+1])*k; z=from[j+2]+(to[j+2]-from[j+2])*k;
         x+=Math.sin(T*1.3+tw[i])*.006; y+=Math.cos(T*1.1+tw[i])*.006;
       }else{
         var d=(i-N)*3,a=T*.06,dx=dust[d],dz=dust[d+2];
         x=dx*Math.cos(a)-dz*Math.sin(a); y=dust[d+1]; z=dx*Math.sin(a)+dz*Math.cos(a);
-        if(!opts.logo){x*=1.6;y*=1.1}
+        if(opts.logo){x*=W/H*1.15;}else{x*=1.6;y*=1.1}
       }
       var X=x*cy+z*sy, Z=-x*sy+z*cy, Y=y*cx-Z*sx; Z=y*sx+Z*cx;
       if(F+Z<1.5) continue;
       var p=F/(F+Z), px=CX+X*scale*p, py=CY+Y*scale*p;
       if(opts.interactive&&!reduce){
-        var ddx=px+ox[i]-mx, ddy=py+oy[i]-my, r2=ddx*ddx+ddy*ddy, R=110;
+        var ddx=px+ox[i]-mx, ddy=py+oy[i]-my, r2=ddx*ddx+ddy*ddy, R=58;
         if(r2<R*R){var f=(1-Math.sqrt(r2)/R)*2.2/Math.sqrt(r2+1);vx[i]+=ddx*f;vy[i]+=ddy*f}
         vx[i]+=-ox[i]*.06; vy[i]+=-oy[i]*.06; vx[i]*=.82; vy[i]*=.82; ox[i]+=vx[i]; oy[i]+=vy[i];
         px+=ox[i]; py+=oy[i];
@@ -103,19 +103,23 @@ function Field(cv,opts){
         g.fill();
       }
     }
-    requestAnimationFrame(frame);
+    if(reduce) running=false; else requestAnimationFrame(frame);
   }
   function start(){if(!running&&visible&&!document.hidden){running=true;requestAnimationFrame(frame)}}
   new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start();else running=false},{threshold:0}).observe(cv);
   document.addEventListener("visibilitychange",function(){if(document.hidden)running=false;else start()});
 }
 var f1=document.getElementById("field"), f2=document.getElementById("field2");
-if(f1) Field(f1,{logo:true,center:[.5,.42],interactive:true});
+if(f1) Field(f1,{logo:true,center:[.5,.5],size:.28,interactive:true});
 if(f2) Field(f2,{logo:false,center:[.5,.5],size:.5,interactive:false});
 
-/* ================= nav turns solid after the hero (always solid on inner pages) ================= */
+/* ================= nav turns solid on scroll (always solid on inner pages) ================= */
 var nav=document.getElementById("nav");
-if(nav&&f1) addEventListener("scroll",function(){nav.classList.toggle("solid",scrollY>innerHeight*.6)},{passive:true});
+if(nav&&f1){
+  var updateNav=function(){nav.classList.toggle("solid",scrollY>36)};
+  updateNav();
+  addEventListener("scroll",updateNav,{passive:true});
+}
 
 /* ================= the visitor's system: the hero's button and the download cards ================= */
 var ua=navigator.userAgent||"", os="mac";
@@ -124,36 +128,99 @@ var dl=document.getElementById("heroDl");
 if(dl&&dl.dataset[os]) dl.firstChild.textContent=dl.dataset[os]+" ";
 var me=document.querySelector('.plat[data-os="'+os+'"]'); if(me) me.classList.add("me");
 
-/* ================= the "found agents" line types itself ================= */
-(function(){
-  var el=document.getElementById("found"); if(!el) return;
-  var lines=JSON.parse(el.dataset.lines||"[]"), ok=el.dataset.ok||"";
-  function mark(s){return s.indexOf(ok)===0?'<span class="ok">'+ok+'</span>'+s.slice(ok.length).replace(/</g,"&lt;"):s.replace(/</g,"&lt;")}
-  var li=0,ci=0,hold=0;
-  function step(){
-    var s=lines[li];
-    if(ci<=s.length){el.innerHTML=mark(s.slice(0,ci));ci++;setTimeout(step,ci===1?400:38)}
-    else if(hold++<1) setTimeout(step,2200);
-    else{hold=0;ci=0;li=(li+1)%lines.length;step()}
+/* ================= user-initiated films ================= */
+function activateFilm(video,url){
+  if(!video.hasAttribute("src")){
+    if(video.dataset.poster) video.poster=video.dataset.poster;
+    video.querySelectorAll("track").forEach(function(t){t.src=t.dataset.src});
+    video.src=url;
   }
-  if(reduce||!lines.length) el.innerHTML=mark(lines[0]||""); else step();
+  video.play().catch(function(){ /* Native controls remain available. */ });
+}
+function plainClick(e){
+  return !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0;
+}
+
+(function(){
+  var film=document.getElementById("ycode-tour");
+  if(!film) return;
+  var stage=film.closest(".cinema"), close=stage.querySelector(".close-tour");
+  var preview=stage.querySelector(".teaser"), stop=stage.querySelector(".stop-teaser");
+  var observer, finished=false;
+  function stopPreview(){
+    finished=true;
+    if(observer) observer.disconnect();
+    if(preview) preview.pause();
+    stage.classList.remove("previewing");
+    stop.hidden=true;
+  }
+  // Reuse a single short passage from the localized Dock recording.
+  if(preview&&!reduce&&matchMedia("(min-width:861px) and (pointer:fine)").matches&&
+      !(navigator.connection&&navigator.connection.saveData)){
+    preview.addEventListener("playing",function(){
+      if(finished) return;
+      stage.classList.add("previewing");
+      stop.hidden=false;
+    });
+    preview.addEventListener("timeupdate",function(){if(preview.currentTime>=9.8) stopPreview()});
+    preview.addEventListener("ended",stopPreview);
+    preview.addEventListener("error",stopPreview);
+    stop.addEventListener("click",function(){
+      stopPreview();
+      stage.querySelector(".cover-play").focus({preventScroll:true});
+    });
+    observer=new IntersectionObserver(function(entries){
+      if(finished) return;
+      if(entries[0].intersectionRatio<.72){
+        preview.pause();
+        stage.classList.remove("previewing");
+        stop.hidden=true;
+        return;
+      }
+      if(!preview.hasAttribute("src")){
+        preview.muted=true;
+        preview.src=preview.dataset.src;
+        preview.currentTime=2;
+      }
+      preview.play().catch(function(error){if(error.name!=="AbortError") stopPreview()});
+    },{threshold:.72});
+    observer.observe(stage);
+  }
+  document.querySelectorAll('a[aria-controls="ycode-tour"]').forEach(function(link){
+    link.addEventListener("click",function(e){
+      if(!plainClick(e)) return;
+      e.preventDefault();
+      stopPreview();
+      stage.classList.add("playing");
+      film.hidden=close.hidden=false;
+      activateFilm(film,link.href);
+      stage.scrollIntoView({block:"center",behavior:reduce?"instant":"smooth"});
+      film.focus({preventScroll:true});
+    });
+  });
+  function dismiss(){
+    film.pause();
+    film.hidden=close.hidden=true;
+    stage.classList.remove("playing");
+    stage.querySelector(".cover-play").focus({preventScroll:true});
+  }
+  close.addEventListener("click",dismiss);
+  stage.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!film.hidden&&!document.fullscreenElement) dismiss();
+  });
 })();
 
-/* ================= user-initiated films ================= */
 document.querySelectorAll("a.watch").forEach(function(link){
   var dialog=document.getElementById(link.getAttribute("aria-controls"));
   if(!dialog||!dialog.showModal) return;
   var video=dialog.querySelector("video");
   link.addEventListener("click",function(event){
-    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0) return;
+    if(!plainClick(event)) return;
     event.preventDefault();
+    var film=document.getElementById("ycode-tour");
+    if(film) film.pause();
     dialog.showModal();
-    if(!video.hasAttribute("src")){
-      video.poster=video.dataset.poster;
-      video.querySelectorAll("track").forEach(function(t){t.src=t.dataset.src});
-      video.src=link.href;
-    }
-    video.play().catch(function(){ /* Native controls remain available. */ });
+    activateFilm(video,link.href);
   });
   dialog.addEventListener("click",function(e){if(e.target===dialog) dialog.close()});
   dialog.addEventListener("close",function(){video.pause()});
@@ -204,7 +271,7 @@ function load(v){if(!v.dataset.loaded){[].forEach.call(v.querySelectorAll("sourc
 (function(){
   var vids=document.querySelectorAll("video.lazy"); if(reduce||!vids.length) return;
   var io3=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-    if(e.isIntersecting){ if(v.closest(".off")) return; load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause();
+    if(e.intersectionRatio>=.25){ if(v.closest(".off")) return; load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause();
   })},{threshold:.25});
   vids.forEach(function(v){io3.observe(v)});
 })();
@@ -215,7 +282,7 @@ function load(v){if(!v.dataset.loaded){[].forEach.call(v.querySelectorAll("sourc
   b.onclick=function(e){var t=e.target.closest("button");if(!t)return;var i=+t.dataset.i;
     [].forEach.call(b.children,function(x,k){x.classList.toggle("on",k===i)});
     [].forEach.call(st.children,function(x,k){x.classList.toggle("on",k===i);x.classList.toggle("off",k!==i);var v=x.querySelector("video");
-      if(v){if(k===i&&visible&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()}})}
+      if(v){if(k===i&&!reduce){load(v);v.currentTime=0;v.play().catch(function(){})}else v.pause()}})}
 });
 
 /* ================= light / dark comparison, the sections fading in ================= */

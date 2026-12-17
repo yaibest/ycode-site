@@ -12,7 +12,7 @@
       {{- $any := false -}}
       {{- range .pat -}}{{- $p := . -}}
         {{- range $assets -}}{{- if findRE $p.re .name -}}{{- $any = true -}}
-          <li><a href="{{ .url }}">{{ .name }} <small>{{ div .size 1048576 | lang.FormatNumber 1 }} MB</small></a></li>
+          <li><a href="{{ .url }}">{{ .name }} <small>{{ div .size 1000000.0 | lang.FormatNumber 1 }} MB</small></a></li>
         {{- end -}}{{- end -}}
       {{- end -}}
       {{- if not $any }}<li><a href="{{ site.Params.repo }}#build">{{ T "req_src_h" }} <small>README</small></a></li>{{ end -}}

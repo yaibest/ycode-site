@@ -1,0 +1,6 @@
+{{- /* Load the full film and the subtitle track on demand. */ -}}
+<video controls playsinline preload="none" width="1920" height="1080" aria-label="{{ .label }}"
+  {{ if .inline }}id="{{ .name }}" hidden{{ else }}data-poster="{{ partial "media-url.html" (dict "name" .name "file" "jpg") }}"{{ end }}>
+  <track kind="subtitles" srclang="zh-CN" label="简体中文" data-src="{{ printf "subtitles/%s.zh.vtt" .name | relURL }}"{{ if eq site.Language.Lang "zh" }} default{{ end }}>
+  <a href="{{ .url }}">{{ .label }}</a>
+</video>

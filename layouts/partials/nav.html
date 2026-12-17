@@ -4,6 +4,7 @@
   <div class="wrap">
     <a class="brand" href="{{ "/" | relLangURL }}">{{ partial "logo.html" . }}<span class="word">YCode</span></a>
     <div class="links cap">
+      <a href="{{ "/" | relLangURL }}#dock">Dock</a>
       <a href="{{ "/" | relLangURL }}#native">{{ T "nav_native" }}</a>
       <a href="{{ "/" | relLangURL }}#window">{{ T "nav_features" }}</a>
       <a href="{{ "/docs/" | relLangURL }}"{{ if eq .Section "docs" }} aria-current="page"{{ end }}>{{ T "nav_docs" }}</a>

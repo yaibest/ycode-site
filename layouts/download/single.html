@@ -6,7 +6,7 @@
   <h2 class="ph2">{{ T "download_version" }} {{ hugo.Data.releases.version }}</h2>
   <div class="tablewrap"><table class="files">
     <tr><th>{{ T "download_file" }}</th><th>{{ T "download_size" }}</th><th>{{ T "download_sha" }}</th></tr>
-    {{ range . }}<tr><td><a href="{{ .url }}">{{ .name }}</a></td><td>{{ div .size 1048576 | lang.FormatNumber 1 }} MB</td>
+    {{ range . }}<tr><td><a href="{{ .url }}">{{ .name }}</a></td><td>{{ div .size 1000000.0 | lang.FormatNumber 1 }} MB</td>
       <td>{{ with .sha256 }}<code class="sha">{{ substr . 0 16 }}…</code> <button class="copybtn" data-copy="{{ . }}">{{ T "download_copy" }}</button>{{ end }}</td></tr>{{ end }}
   </table></div>
   <p class="note">{{ T "download_linux_check" }} <code>shasum -a 256 ycode-*</code></p>

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $title := cond .IsHome (printf "YCode — %s" (T "hero_title")) (printf "%s · YCode" .Title) }}
+{{ $title := cond .IsHome (printf "YCode — %s%s" (T "hero_title") (T "hero_accent")) (printf "%s · YCode" .Title) }}
 <title>{{ $title }}</title>
 {{ $desc := .Description | default (.Summary | plainify | truncate 160) | default (T "hero_lede") }}
 <meta name="description" content="{{ $desc }}">
