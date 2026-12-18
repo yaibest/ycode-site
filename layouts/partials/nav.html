@@ -2,7 +2,7 @@
 {{ if not $other }}{{ range site.Home.AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = .RelPermalink }}{{ end }}{{ end }}{{ end }}
 <nav class="top{{ if not .IsHome }} solid{{ end }}" id="nav" aria-label="YCode">
   <div class="wrap">
-    <a class="brand" href="{{ "/" | relLangURL }}">{{ partial "logo.html" . }}<span class="word">YCode</span></a>
+    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="YCode">{{ partial "logo.html" . }}<span class="word">YCode</span></a>
     <div class="links cap">
       <a href="{{ "/" | relLangURL }}#dock">Dock</a>
       <a href="{{ "/" | relLangURL }}#native">{{ T "nav_native" }}</a>
@@ -10,6 +10,9 @@
       <a href="{{ "/docs/" | relLangURL }}"{{ if eq .Section "docs" }} aria-current="page"{{ end }}>{{ T "nav_docs" }}</a>
       <a href="{{ "/changelog/" | relLangURL }}"{{ if eq .Section "changelog" }} aria-current="page"{{ end }}>{{ T "nav_changelog" }}</a>
       <a href="{{ site.Params.repo }}">GitHub</a>
+      <a class="platform" href="{{ site.Params.platform }}" title="YCode Connect" aria-label="{{ T "nav_platform" }} · YCode Connect">
+        {{ T "nav_platform" }}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg>
+      </a>
     </div>
     <div class="right">
       <a class="box cap lang" href="{{ $other }}" hreflang="{{ if eq site.Language.Lang "en" }}zh-CN{{ else }}en{{ end }}">{{ T "nav_other_lang" }}</a>

@@ -1,7 +1,7 @@
 <footer>
   <div class="wrap">
     <div><div class="brand" style="color:var(--text);margin-bottom:12px">{{ partial "logo.html" . }}<span class="word">YCode</span></div>{{ T "footer_note" }}</div>
-    <div><h5 class="cap">{{ T "footer_product" }}</h5><a href="{{ "/" | relLangURL }}#window">{{ T "nav_features" }}</a><a href="{{ "/download/" | relLangURL }}">{{ T "nav_download" }}</a><a href="{{ "/changelog/" | relLangURL }}">{{ T "nav_changelog" }}</a></div>
+    <div><h5 class="cap">{{ T "footer_product" }}</h5><a href="{{ "/" | relLangURL }}#window">{{ T "nav_features" }}</a><a href="{{ "/download/" | relLangURL }}">{{ T "nav_download" }}</a><a href="{{ site.Params.platform }}">YCode Connect</a><a href="{{ "/changelog/" | relLangURL }}">{{ T "nav_changelog" }}</a></div>
     <div><h5 class="cap">{{ T "footer_resources" }}</h5><a href="{{ "/docs/" | relLangURL }}">{{ T "nav_docs" }}</a><a href="{{ site.Params.repo }}">GitHub</a><a href="{{ "/credits/" | relLangURL }}">{{ T "credits" }}</a></div>
     <div><h5 class="cap">{{ T "footer_language" }}</h5>{{ range site.Home.AllTranslations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}</div>
   </div>
