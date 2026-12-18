@@ -1,4 +1,4 @@
-{{- /* the three platforms' cards: the newest release's files (data/releases.json, scripts/fetch-releases.py), else how to build */ -}}
+{{- /* Desktop packages come from GitHub releases. The iOS beta uses the TestFlight invitation. */ -}}
 {{- $r := hugo.Data.releases -}}
 {{- $assets := slice -}}{{- with $r -}}{{- with .assets -}}{{- $assets = . -}}{{- end -}}{{- end -}}
 {{- $plats := slice
@@ -19,4 +19,16 @@
     </ul>
   </div>
   {{- end }}
+  {{ with site.Params.testflight }}
+  <div class="plat ios" id="ios" data-os="ios">
+    {{ $qr := images.QR . }}
+    <img src="{{ $qr.RelPermalink }}" width="111" height="111" loading="lazy" alt="{{ T "ios_qr" }}">
+    <div>
+      <div class="h"><h4>{{ T "ios_title" }}</h4><span class="stt beta cap">{{ T "beta" }}</span></div>
+      <p>{{ T "plat_ios" }}</p>
+      <p>{{ T "ios_requirements" }} {{ T "ios_note" }}</p>
+    </div>
+    <a href="{{ . }}" class="ios-link">{{ T "dl_ios" }} <span aria-hidden="true">↗</span></a>
+  </div>
+  {{ end }}
 </div>

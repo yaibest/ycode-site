@@ -1,7 +1,7 @@
 ---
 title: "安装 YCode"
 linkTitle: "安装"
-description: "在 macOS、Windows 或 Linux 上装好 YCode，第一次打开它，并了解它把数据放在哪里。"
+description: "下载 YCode 桌面版，或通过 TestFlight 在 iPhone 和 iPad 上体验 iOS 测试版。"
 weight: 1
 ---
 
@@ -12,12 +12,15 @@ weight: 1
 | macOS | macOS 11 及以上，仅 Apple 芯片 | 主力平台 |
 | Windows | Windows 10 及以上，x64 | 预览版 |
 | Linux | glibc 2.28 及以上，x64 或 arm64 | 预览版 |
+| iPhone / iPad | iOS 17 或 iPadOS 17 及以上 | [TestFlight 测试版]({{< param "testflight" >}}) |
 
-YCode 是一个原生应用：安装包约 4 MB。它不替你安装任何 agent，也不自带 Node。agent 由你自己安装、自己登录（见[接上你的 agent](../agents/)）。
+## 在 iPhone 或 iPad 上安装
+
+在设备上安装 Apple 的 TestFlight，再打开 [YCode 测试邀请]({{< param "testflight" >}})。测试名额以邀请页为准。安装后，将设备与电脑上的 YCode 配对，即可查看会话和处理审批请求。
 
 ## 获取安装包
 
-目前还没有发布任何正式版本。在那之前，请从源码构建（见下文）。正式版本发布后，安装包会放在 releases 页面上：
+到[下载页](/zh/download/)获取桌面版。请在电脑上自行安装并登录要使用的 agent，详见[接上你的 agent](../agents/)。
 
 - **macOS**：`.dmg` 磁盘映像。打开后把 YCode 拖进“应用程序”。
 - **Windows**：`…-windows-x64-setup.exe` 安装程序，另有 `.zip`。安装程序按用户安装：装在 `%LOCALAPPDATA%\Programs\ycode`，在开始菜单里加一项，不需要管理员权限。

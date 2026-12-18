@@ -8,14 +8,14 @@
     <h1 id="hero-title">{{ T "hero_title" }}<span>{{ T "hero_accent" }}</span></h1>
     <p>{{ T "hero_lede" }}</p>
     <div class="actions">
-      <a class="go" href="{{ "/download/" | relLangURL }}" id="heroDl" data-mac="{{ T "dl_mac" }}" data-win="{{ T "dl_win" }}" data-linux="{{ T "dl_linux" }}">{{ T "dl_mac" }} <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+      <a class="go" href="{{ "/download/" | relLangURL }}" id="heroDl" data-mac="{{ T "dl_mac" }}" data-win="{{ T "dl_win" }}" data-linux="{{ T "dl_linux" }}" data-ios="{{ T "dl_ios" }}">{{ T "nav_download" }} <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       {{ with $url }}
       <a href="{{ . }}" class="watch-tour" aria-controls="ycode-tour">
         {{ partial "play.html" }}{{ T "watch_film" }} <span>{{ printf "0:%02d" (int $film.seconds) }}</span>
       </a>
       {{ end }}
     </div>
-    <small>{{ T "hero_meta" }}</small>
+    <small class="platform-note" data-ios="{{ T "hero_ios" }} · {{ T "ios_note" }}">{{ T "hero_meta" }}{{ with site.Params.testflight }} / <a href="{{ . }}">{{ T "hero_ios" }}</a>{{ end }}</small>
   </div>
   <div class="wrap showcase" id="tour">
     <div class="cinema">

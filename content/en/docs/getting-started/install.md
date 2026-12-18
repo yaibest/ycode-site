@@ -1,7 +1,7 @@
 ---
 title: "Install YCode"
 linkTitle: "Install"
-description: "Get YCode onto macOS, Windows or Linux, open it for the first time, and know where it keeps your data."
+description: "Download YCode for desktop or try the iOS beta on your iPhone or iPad through TestFlight."
 weight: 1
 ---
 
@@ -12,12 +12,15 @@ weight: 1
 | macOS | macOS 11 or later, Apple Silicon only | Main platform |
 | Windows | Windows 10 or later, x64 | Preview |
 | Linux | glibc 2.28 or later, x64 or arm64 | Preview |
+| iPhone / iPad | iOS 17 or iPadOS 17 or later | [TestFlight beta]({{< param "testflight" >}}) |
 
-YCode is a single native app: a download of about 4 MB. It does not install any agent and it does not bundle Node. You install and sign in to the agents yourself (see [Connect your agents](../agents/)).
+## Install on iPhone or iPad
+
+Install Apple's TestFlight on your device, then open the [YCode beta invitation]({{< param "testflight" >}}) to check availability. Once installed, pair the app with YCode on your computer to follow conversations and review requests.
 
 ## Get a package
 
-No release has been published yet. Until one is, you build YCode from source (below). Once releases are published, packages will be on the releases page:
+Choose a desktop package on the [download page](/download/). Install and sign in to your agents on the computer as described in [Connect your agents](../agents/).
 
 - **macOS**: a `.dmg` disk image. Open it and drag YCode to Applications.
 - **Windows**: a `…-windows-x64-setup.exe` installer, plus a `.zip`. The installer is per user: it installs into `%LOCALAPPDATA%\Programs\ycode`, adds a Start menu entry and needs no administrator rights.

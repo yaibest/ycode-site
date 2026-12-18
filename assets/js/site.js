@@ -122,11 +122,22 @@ if(nav&&f1){
 }
 
 /* ================= the visitor's system: the hero's button and the download cards ================= */
-var ua=navigator.userAgent||"", os="mac";
-if(/Windows/i.test(ua)) os="win"; else if(/Linux|X11/i.test(ua)&&!/Android/i.test(ua)) os="linux";
-var dl=document.getElementById("heroDl");
-if(dl&&dl.dataset[os]) dl.firstChild.textContent=dl.dataset[os]+" ";
-var me=document.querySelector('.plat[data-os="'+os+'"]'); if(me) me.classList.add("me");
+var ua=navigator.userAgent||"", os="";
+// iPadOS Safari can request desktop pages with a Macintosh user agent.
+if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)) os="ios";
+else if(/Windows/i.test(ua)) os="win";
+else if(/Linux|X11/i.test(ua)&&!/Android/i.test(ua)) os="linux";
+else if(/Macintosh/i.test(ua)) os="mac";
+var dl=document.getElementById("heroDl"), me=document.querySelector('.plat[data-os="'+os+'"]');
+if(me) me.classList.add("me");
+if(dl&&dl.dataset[os]&&(os!=="ios"||me)){
+  dl.firstChild.textContent=dl.dataset[os]+" ";
+  if(os==="ios"){
+    dl.href=me.querySelector(".ios-link").href;
+    var note=document.querySelector(".platform-note");
+    note.textContent=note.dataset.ios;
+  }
+}
 
 /* ================= user-initiated films ================= */
 function activateFilm(video,url){
