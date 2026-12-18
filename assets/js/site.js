@@ -240,7 +240,14 @@ function load(v){if(!v.dataset.loaded){[].forEach.call(v.querySelectorAll("sourc
     DUR=clip?(Number(clip.dataset.seconds)||12)*1000:6000;
     play(i);
     [].forEach.call(tl.children,function(e,k){e.classList.toggle("on",k===i);e.querySelector(".bar").style.width="0"});
-    [].forEach.call(md.children,function(e,k){e.classList.toggle("on",k===i)});}
+    [].forEach.call(md.children,function(e,k){e.classList.toggle("on",k===i)});
+    // Reveal the active tab without moving the page when the tour advances.
+    if(tl.scrollWidth>tl.clientWidth){
+      var list=tl.getBoundingClientRect(), tab=tl.children[i].getBoundingClientRect();
+      if(tab.left<list.left) tl.scrollLeft+=tab.left-list.left;
+      else if(tab.right>list.right) tl.scrollLeft+=tab.right-list.right;
+    }
+  }
   [].forEach.call(tl.children,function(b,i){b.onclick=function(){paused=true;go(i)}});
   go(0);
   var observer=new IntersectionObserver(function(entries){
